@@ -8,7 +8,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tinymce/6.8.2/tinymce.min.js"></script>
 <style>
 /* --- THEME & CSS VARIABLES --- */
-@import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Noto+Serif+Thai:wght@700&family=Kanit:wght@500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Noto+Serif+Thai:wght@700&family=Kanit:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap');
 :root {
   --ink: #16233B; --ink-soft: #4A5773; --bg: #F3F5F9; --surface: #FFFFFF;
   --indigo: #3A2E6E; --indigo-deep: #241C4D; --indigo-soft: #EDEAFB;
@@ -2299,12 +2299,13 @@ html.ui2 a { color: var(--g-acc); }
 /* ===== ปุ่มเลือกรูปแบบ (แบบเดิม | แบบใหม่) + ปุ่มตั้งค่าหน้าตา ===== */
 .ui2-sw { display: flex; align-items: center; gap: 6px; }
 .ui2-sw .seg { flex: 1; display: flex; gap: 2px; padding: 3px; border-radius: 10px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); }
-.ui2-sw .seg button { font: inherit; font-size: 12.5px; font-weight: 600; flex: 1; border: 0; background: transparent; color: #D7D3EE; padding: 5px 8px; border-radius: 7px; cursor: pointer; min-height: 28px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; }
+.ui2-sw .seg button { font: inherit; font-family: 'Space Grotesk', 'IBM Plex Sans Thai', sans-serif; letter-spacing: .3px; font-size: 13px; font-weight: 600; flex: 1; border: 0; background: transparent; color: #D7D3EE; padding: 5px 8px; border-radius: 7px; cursor: pointer; min-height: 28px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; }
 .ui2-sw .seg button:hover { color: #fff; background: rgba(255,255,255,.08); }
 .ui2-sw .seg button.on { background: #fff; color: #241C4D; box-shadow: 0 1px 2px rgba(0,0,0,.25); }
 .ui2-sw .seg i { width: 12px; height: 12px; border-radius: 4px; display: inline-block; flex-shrink: 0; }
 .ui2-sw .seg i.v1 { background: linear-gradient(135deg, #fff 50%, #3A2E6E 50%); border: 1px solid rgba(0,0,0,.2); }
-.ui2-sw .seg i.v2 { background: linear-gradient(135deg, #14171c 50%, var(--g-acc, #34d399) 50%); border: 1px solid rgba(255,255,255,.3); }
+.ui2-sw .seg i.v2 { background: conic-gradient(from 200deg, #34d399, #22d3ee, #a78bfa, #f59e0b, #34d399); border-radius: 50%; border: 1px solid rgba(255,255,255,.3); }
+.ui2-sw .seg i.v1 { border-radius: 50%; background: radial-gradient(circle at 35% 35%, #7c6fd1, #241C4D 70%); }
 .ui2-sw .gear { font: inherit; width: 36px; height: 36px; flex-shrink: 0; border-radius: 10px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.08); color: #D7D3EE; cursor: pointer; display: grid; place-items: center; }
 .ui2-sw .gear:hover { color: #fff; background: rgba(255,255,255,.14); }
 .ui2-sw button:focus-visible { outline: 2px solid #67E8F9; outline-offset: 1px; }
@@ -6015,9 +6016,9 @@ const UI2 = (() => {
     return w;
   }
   function paint(w) {
-    w.querySelector('.seg').setAttribute('aria-label', T('รูปแบบหน้าจอ', 'Display style'));
-    const lb = { '1': T('แบบเดิม', 'Classic'), '2': T('แบบใหม่', 'New') };
-    w.querySelectorAll('[data-s]').forEach(b => { const on = b.dataset.s === S.style; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.querySelector('span').textContent = lb[b.dataset.s]; b.title = b.dataset.s === '1' ? T('รูปแบบที่ 1 · แบบเดิม', 'Style 1 · Classic') : T('รูปแบบที่ 2 · Dark Glass', 'Style 2 · Dark Glass'); });
+    w.querySelector('.seg').setAttribute('aria-label', T('ธีม', 'Theme'));
+    const lb = { '1': T('คลาสสิก', 'Classic'), '2': T('มิดไนท์', 'Midnight') };   // ชื่อธีม
+    w.querySelectorAll('[data-s]').forEach(b => { const on = b.dataset.s === S.style; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.querySelector('span').textContent = lb[b.dataset.s]; b.title = b.dataset.s === '1' ? T('คลาสสิก · หน้าตาดั้งเดิม', 'Classic · the original look') : T('มิดไนท์ · การ์ดกระจก โหมดมืด/สว่าง', 'Midnight · glass cards, dark or light'); });
     const g = w.querySelector('.gear'); g.setAttribute('aria-label', T('ตั้งค่าหน้าตา', 'Appearance settings')); g.title = T('ตั้งค่าหน้าตา', 'Appearance settings');
   }
   function mountLogin() {
@@ -6046,18 +6047,18 @@ const UI2 = (() => {
     const accs = Object.keys(ACC).map(k => `<button type="button" class="swc${S.accent === k ? ' on' : ''}" data-a="${k}" style="--c:${ACC[k][0]}" aria-label="${en() ? ACC[k][3] : ACC[k][2]}" aria-pressed="${S.accent === k}"></button>`).join('');
     const rads = [['sharp', 'เหลี่ยม', 'Sharp'], ['medium', 'กลาง', 'Medium'], ['rounded', 'โค้งมาก', 'Rounded']].map(([k, th, e]) => `<button type="button" class="opt${S.radius === k ? ' on' : ''}" data-r="${k}" aria-pressed="${S.radius === k}"><span class="rad" style="border-radius:${RAD[k] * .5}px"></span>${T(th, e)}</button>`).join('');
     p.innerHTML = `<div class="hd"><div><h3>${T('หน้าตา', 'Appearance')}</h3><p class="sub">${T('บันทึกไว้ในเครื่องนี้ · ไม่กระทบข้อมูลงาน', 'Saved on this device · does not affect your data')}</p></div><button type="button" class="x" aria-label="${T('ปิด', 'Close')}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
-      <div><p class="lbl">${T('รูปแบบหน้าจอ', 'Display style')}</p><div class="opts">
-        <button type="button" class="opt${!v2 ? ' on' : ''}" data-s="1" aria-pressed="${!v2}"><span class="prev p1"><span class="pr"></span><span class="pm"><span></span><span></span><span></span><span></span></span></span><b>${T('รูปแบบที่ 1 · แบบเดิม', 'Style 1 · Classic')}</b></button>
-        <button type="button" class="opt${v2 ? ' on' : ''}" data-s="2" aria-pressed="${v2}"><span class="prev p2" style="--c:${ACC[S.accent][0]}"><span class="pr"></span><span class="pm"><span></span><span class="a"></span><span></span><span></span></span></span><b>${T('รูปแบบที่ 2 · Dark Glass', 'Style 2 · Dark Glass')}</b></button>
+      <div><p class="lbl">${T('ธีม', 'Theme')}</p><div class="opts">
+        <button type="button" class="opt${!v2 ? ' on' : ''}" data-s="1" aria-pressed="${!v2}"><span class="prev p1"><span class="pr"></span><span class="pm"><span></span><span></span><span></span><span></span></span></span><b>${T('คลาสสิก', 'Classic')}</b><span class="sub" style="margin:0">${T('หน้าตาดั้งเดิม', 'The original look')}</span></button>
+        <button type="button" class="opt${v2 ? ' on' : ''}" data-s="2" aria-pressed="${v2}"><span class="prev p2" style="--c:${ACC[S.accent][0]}"><span class="pr"></span><span class="pm"><span></span><span class="a"></span><span></span><span></span></span></span><b>${T('มิดไนท์', 'Midnight')}</b><span class="sub" style="margin:0">${T('การ์ดกระจก · มืด/สว่าง', 'Glass cards · dark/light')}</span></button>
       </div></div>
-      <div class="v2only" aria-disabled="${!v2}"><p class="lbl">${T('โหมด (รูปแบบที่ 2)', 'Mode (style 2)')}</p><div class="opts">
+      <div class="v2only" aria-disabled="${!v2}"><p class="lbl">${T('โหมดของมิดไนท์', 'Midnight mode')}</p><div class="opts">
         <button type="button" class="opt${S.mode === 'dark' ? ' on' : ''}" data-m="dark" aria-pressed="${S.mode === 'dark'}"><span class="prev pd"></span>${T('มืด', 'Dark')}</button>
         <button type="button" class="opt${S.mode === 'light' ? ' on' : ''}" data-m="light" aria-pressed="${S.mode === 'light'}"><span class="prev pl"></span>${T('สว่าง', 'Light')}</button>
       </div></div>
       <div class="v2only" aria-disabled="${!v2}"><p class="lbl">${T('สีหลัก', 'Accent color')}</p><div class="sws">${accs}</div><p class="sub" style="margin-top:8px">${T('ใช้กับปุ่ม/รายการที่เลือก/สถานะปกติ', 'Used for buttons, selected items and positive states')}</p></div>
       <div class="v2only" aria-disabled="${!v2}"><p class="lbl">${T('ความโค้งของการ์ด', 'Card corners')}</p><div class="opts three">${rads}</div></div>
       <div class="v2only tgrow" aria-disabled="${!v2}"><div><p class="lbl" style="margin:0">${T('แสงเรืองด้านบน', 'Ambient glow')}</p><p class="sub">${T('แสงสีหลักจาง ๆ ที่มุมจอ', 'A soft accent glow at the top of the page')}</p></div><button type="button" class="tog${S.glow ? ' on' : ''}" data-g aria-pressed="${S.glow}" aria-label="${T('แสงเรืองด้านบน', 'Ambient glow')}"><i></i></button></div>
-      <button type="button" class="reset">${T('คืนค่าเริ่มต้นของรูปแบบที่ 2', 'Reset style 2 to defaults')}</button>`;
+      <button type="button" class="reset">${T('คืนค่าเริ่มต้นของมิดไนท์', 'Reset Midnight to defaults')}</button>`;
     p.querySelector('.x').onclick = () => p._close();
     p.querySelectorAll('[data-s]').forEach(b => b.onclick = () => set({ style: b.dataset.s }));
     p.querySelectorAll('[data-m]').forEach(b => b.onclick = () => set({ mode: b.dataset.m }));
