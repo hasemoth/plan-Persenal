@@ -495,6 +495,7 @@ td.ln-empty { padding: 16px 10px; text-align: center; }
 .ln-ckl li { display: flex; gap: 10px; align-items: flex-start; padding: 8px 12px; border-top: 1px solid var(--line); font-size: 13.5px; }
 .ln-ckl li:first-child { border-top: 0; }
 .ln-ckl li[hidden] { display: none; }
+.ln [hidden], .ln-dlg [hidden] { display: none !important; }
 .ln-ckl input { width: 18px; height: 18px; margin-top: 2px; flex: none; accent-color: #2F8A4E; }
 .ln-ckl .who { margin-left: auto; font-size: 11.5px; white-space: nowrap; color: var(--muted); }
 .ln-ckl .who.no { color: #C81E3A; font-weight: 600; }
@@ -524,6 +525,58 @@ html.ui2:not(.ui2-dark) .ln .ln-tb tfoot td, html.ui2:not(.ui2-dark) .ln .ln-bud
 html.ui2:not(.ui2-dark) .ln .ln-bud tr.lv0 td { background: rgba(255,255,255,.62); }
 html.ui2.ui2-dark .ln .ln-tb tfoot td, html.ui2.ui2-dark .ln .ln-bud tr:is(.lv1, .lv2) td { background: rgba(255,255,255,.05); }
 html.ui2.ui2-dark .ln .ln-bud tr.lv0 td { background: rgba(255,255,255,.09); }
+/* ผู้รับเงิน (เฉพาะเบิกจ่าย) */
+.ln-loaninfo { border-radius: 12px; background: #F1F3F7; padding: 10px 14px; font-size: 13px; color: var(--muted); margin-top: 12px; }
+.ln-loaninfo b { color: var(--ink); }
+.ln-paybox { border: 1px solid var(--line); border-radius: 14px; padding: 2px 14px 14px; margin: 12px 0 0; min-width: 0; }
+.ln-paybox legend { font-size: 12px; font-weight: 700; color: var(--indigo); padding: 0 6px; }
+.ln-paybox > .field-label { display: block; margin-top: 10px; }
+.ln-pf { position: relative; }
+.ln-pinp { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); padding: 0 4px 0 10px; min-height: 42px; }
+.ln-pinp:focus-within { border-color: var(--indigo); box-shadow: 0 0 0 3px var(--indigo-soft); }
+.ln-pinp input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--ink); font: inherit; font-size: 15px; padding: 8px 0; }
+.ln-ptag { font-size: 11.5px; font-weight: 600; color: #1F6E3B; background: #E4F3E9; border-radius: 99px; padding: 2px 8px; white-space: nowrap; margin-left: 6px; }
+.ln-ptag.new { color: #8A5A0B; background: #FDF1DC; }
+.ln-px { border: 0; background: none; color: var(--muted); font-size: 19px; width: 32px; height: 32px; border-radius: 8px; cursor: pointer; flex: none; }
+.ln-px:hover { background: #F1F3F7; }
+.ln-pmenu { position: absolute; left: 0; right: 0; top: calc(100% + 4px); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 14px 30px rgba(20,25,45,.18); padding: 4px; z-index: 30; max-height: 250px; overflow: auto; }
+.ln-popt { display: flex; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 8px; cursor: pointer; font-size: 14px; color: var(--ink); }
+.ln-popt.act, .ln-popt:hover { background: var(--indigo-soft); }
+.ln-popt .n { flex: 1; min-width: 0; }
+.ln-popt .m { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.ln-popt mark { background: none; color: var(--indigo); font-weight: 700; }
+.ln-popt.add { color: #8A5A0B; font-weight: 600; }
+.ln-pchips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; align-items: center; }
+.ln-pchips .h { font-size: 12px; color: var(--muted); margin-right: 2px; }
+.ln-pchip { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 99px; padding: 4px 11px; cursor: pointer; min-height: 32px; }
+.ln-pchip:hover { border-color: var(--indigo); }
+.ln-pchip.auto { border-style: dashed; }
+.ln-pchip.on { background: var(--indigo); color: #FFFFFF; border-color: var(--indigo); }
+.ln-pgear { font: inherit; font-size: 12.5px; font-weight: 600; border: 0; background: none; color: var(--indigo); cursor: pointer; padding: 6px 4px; }
+.ln-pset { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 10px; }
+.ln-psh { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; font-size: 13.5px; color: var(--ink); }
+.ln-psh span { font-size: 11.5px; font-weight: 600; color: #1F6E3B; background: #E4F3E9; border-radius: 99px; padding: 2px 9px; }
+.ln-pins { list-style: none; margin: 8px 0 0; padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.ln-pins li { display: flex; gap: 8px; align-items: center; padding: 6px 6px 6px 10px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--ink); }
+.ln-pins li:first-child { border-top: 0; }
+.ln-pins li.empty { color: var(--muted); justify-content: center; padding: 10px; }
+.ln-pins .num { width: 22px; height: 22px; border-radius: 6px; background: var(--indigo-soft); color: var(--indigo); font-size: 12px; font-weight: 700; display: grid; place-items: center; flex: none; }
+.ln-pins .nm { flex: 1; min-width: 0; }
+.ln-pins .ty { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+.ln-pib { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 8px; width: 30px; height: 30px; cursor: pointer; flex: none; }
+.ln-pib:disabled { opacity: .35; cursor: default; }
+.ln-pib.del { color: #C81E3A; }
+.ln-padd { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 6px; margin-top: 8px; align-items: center; }
+.ln-padd .text-input { margin: 0; width: 100%; }
+@media (max-width: 560px) { .ln-padd { grid-template-columns: 1fr auto; } .ln-padd #lnPAddN { grid-column: 1 / -1; } }
+.ln-psw { display: flex; gap: 8px; align-items: flex-start; margin-top: 10px; font-size: 13px; color: var(--ink); cursor: pointer; }
+.ln-psw input { width: 17px; height: 17px; margin-top: 2px; flex: none; accent-color: var(--indigo); }
+.ln-psw small { display: block; color: var(--muted); font-size: 12px; }
+html.ui2 .ln-paybox legend, html.ui2 .ln-pgear { color: var(--g-acc); }
+html.ui2 .ln-pchip.on { background: var(--g-acc); border-color: var(--g-acc); color: var(--g-on, #0b0d10); }
+html.ui2 .ln-pinp:focus-within { border-color: var(--g-acc); box-shadow: 0 0 0 3px var(--g-accsoft); }
+html.ui2 .ln-pmenu { background: var(--g-solid, var(--surface)); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
+html.ui2 .ln-popt.act, html.ui2 .ln-popt:hover { background: var(--g-accsoft); }
 .t24-pop { position: fixed; z-index: 400; background: #fff; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 10px 30px rgba(20,33,58,0.22); max-height: 260px; overflow-y: auto; min-width: 150px; padding: 4px 0; font-size: 13.5px; }
 .t24-pop div { padding: 7px 14px; cursor: pointer; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .t24-pop div small { color: var(--ink-soft); margin-left: 6px; }
@@ -3218,6 +3271,76 @@ html.ui2 .ln-tl li::before { background: #2F8A4E; }
 html.ui2.ui2-dark .ln-tl li::before { background: #2F8A4E; }
 html.ui2 .ln-tl .w { color: var(--muted); }
 html.ui2.ui2-dark .ln-tl .w { color: var(--muted); }
+html.ui2 .ln-loaninfo { border-radius: var(--g-r); background: var(--g-card); color: var(--muted); }
+html.ui2.ui2-dark .ln-loaninfo { background: var(--g-card); color: var(--muted); }
+html.ui2 .ln-loaninfo b { color: var(--ink); }
+html.ui2.ui2-dark .ln-loaninfo b { color: var(--ink); }
+html.ui2 .ln-paybox { border: 1px solid var(--line); border-radius: var(--g-r); }
+html.ui2.ui2-dark .ln-paybox { border: 1px solid var(--line); }
+html.ui2 .ln-paybox legend { color: var(--indigo); }
+html.ui2.ui2-dark .ln-paybox legend { color: var(--indigo); }
+html.ui2 .ln-pinp { border: 1px solid var(--line); border-radius: calc(var(--g-r) * .62); background: var(--surface); }
+html.ui2.ui2-dark .ln-pinp { border: 1px solid var(--line); background: var(--surface); }
+html.ui2 .ln-pinp:focus-within { border-color: var(--indigo); }
+html.ui2.ui2-dark .ln-pinp:focus-within { border-color: var(--indigo); }
+html.ui2 .ln-pinp input { border: 0; outline: 0; background: none; color: var(--ink); }
+html.ui2.ui2-dark .ln-pinp input { border: 0; outline: 0; background: none; color: var(--ink); }
+html.ui2 .ln-ptag { color: #1F6E3B; background: #E4F3E9; border-radius: var(--g-r); }
+html.ui2.ui2-dark .ln-ptag { color: #a0e4b8; background: rgba(93,212,133,.18); }
+html.ui2 .ln-ptag.new { color: #8A5A0B; background: #FDF1DC; }
+html.ui2.ui2-dark .ln-ptag.new { color: #f6cf8e; background: rgba(255,180,50,.18); }
+html.ui2 .ln-px { border: 0; background: none; color: var(--muted); border-radius: calc(var(--g-r) * .62); }
+html.ui2.ui2-dark .ln-px { border: 0; background: none; color: var(--muted); }
+html.ui2 .ln-px:hover { background: var(--g-card); }
+html.ui2.ui2-dark .ln-px:hover { background: var(--g-card); }
+html.ui2 .ln-pmenu { background: var(--surface); border: 1px solid var(--line); border-radius: var(--g-r); }
+html.ui2.ui2-dark .ln-pmenu { background: var(--surface); border: 1px solid var(--line); }
+html.ui2 .ln-popt { border-radius: calc(var(--g-r) * .62); color: var(--ink); }
+html.ui2.ui2-dark .ln-popt { color: var(--ink); }
+html.ui2 .ln-popt.act, html.ui2 .ln-popt:hover { background: var(--indigo-soft); }
+html.ui2.ui2-dark .ln-popt.act, html.ui2.ui2-dark .ln-popt:hover { background: var(--indigo-soft); }
+html.ui2 .ln-popt .m { color: var(--muted); }
+html.ui2.ui2-dark .ln-popt .m { color: var(--muted); }
+html.ui2 .ln-popt mark { background: none; color: var(--indigo); }
+html.ui2.ui2-dark .ln-popt mark { background: none; color: var(--indigo); }
+html.ui2 .ln-popt.add { color: #8A5A0B; }
+html.ui2.ui2-dark .ln-popt.add { color: #f6cf8e; }
+html.ui2 .ln-pchips .h { color: var(--muted); }
+html.ui2.ui2-dark .ln-pchips .h { color: var(--muted); }
+html.ui2 .ln-pchip { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: var(--g-r); }
+html.ui2.ui2-dark .ln-pchip { border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+html.ui2 .ln-pchip:hover { border-color: var(--indigo); }
+html.ui2.ui2-dark .ln-pchip:hover { border-color: var(--indigo); }
+html.ui2 .ln-pchip.on { background: var(--indigo); color: #FFFFFF; border-color: var(--indigo); }
+html.ui2.ui2-dark .ln-pchip.on { background: var(--indigo); color: #FFFFFF; border-color: var(--indigo); color: var(--g-on, #0b0d10); }
+html.ui2 .ln-pgear { border: 0; background: none; color: var(--indigo); }
+html.ui2.ui2-dark .ln-pgear { border: 0; background: none; color: var(--indigo); }
+html.ui2 .ln-pset { border-top: 1px dashed var(--line); }
+html.ui2.ui2-dark .ln-pset { border-top: 1px dashed var(--line); }
+html.ui2 .ln-psh { color: var(--ink); }
+html.ui2.ui2-dark .ln-psh { color: var(--ink); }
+html.ui2 .ln-psh span { color: #1F6E3B; background: #E4F3E9; border-radius: var(--g-r); }
+html.ui2.ui2-dark .ln-psh span { color: #a0e4b8; background: rgba(93,212,133,.18); }
+html.ui2 .ln-pins { border: 1px solid var(--line); border-radius: calc(var(--g-r) * .62); }
+html.ui2.ui2-dark .ln-pins { border: 1px solid var(--line); }
+html.ui2 .ln-pins li { border-top: 1px solid var(--line); color: var(--ink); }
+html.ui2.ui2-dark .ln-pins li { border-top: 1px solid var(--line); color: var(--ink); }
+html.ui2 .ln-pins li:first-child { border-top: 0; }
+html.ui2.ui2-dark .ln-pins li:first-child { border-top: 0; }
+html.ui2 .ln-pins li.empty { color: var(--muted); }
+html.ui2.ui2-dark .ln-pins li.empty { color: var(--muted); }
+html.ui2 .ln-pins .num { background: var(--indigo-soft); color: var(--indigo); }
+html.ui2.ui2-dark .ln-pins .num { background: var(--indigo-soft); color: var(--indigo); }
+html.ui2 .ln-pins .ty { color: var(--muted); }
+html.ui2.ui2-dark .ln-pins .ty { color: var(--muted); }
+html.ui2 .ln-pib { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: calc(var(--g-r) * .62); }
+html.ui2.ui2-dark .ln-pib { border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+html.ui2 .ln-pib.del { color: #C81E3A; }
+html.ui2.ui2-dark .ln-pib.del { color: #ef95a3; }
+html.ui2 .ln-psw { color: var(--ink); }
+html.ui2.ui2-dark .ln-psw { color: var(--ink); }
+html.ui2 .ln-psw small { color: var(--muted); }
+html.ui2.ui2-dark .ln-psw small { color: var(--muted); }
 html.ui2 .t24-pop { background: var(--g-card); border: 1px solid var(--line); border-radius: calc(var(--g-r) * .62); }
 html.ui2.ui2-dark .t24-pop { background: var(--g-card); border: 1px solid var(--line); }
 html.ui2 .t24-pop div small { color: var(--ink-soft); }
@@ -11991,7 +12114,7 @@ function initMeetingForm(modal, a) {
 // ธีม ภาษา เมนูซ้าย คอลัมน์/ความกว้าง ตัวเลือกปฏิทิน มุมมองของแต่ละหน้า ฯลฯ — ไม่รวมข้อมูลงาน
 const UIP_KEYS = new Set(['ui_style', 'ui_lang', 'side_mini', 'side_open', 'pp_cols_v1', 'pp_namew', 'pp_prefs', 'cal_opts', 'calall_prefs', 'cal_mode',
   'gantt_rownames_w', 'gantt_height_mode', 'gantt_hol', 'gantt_watch_collapsed', 'pf_show', 'pf_unit', 'pf_col', 'pf_span', 'today_mine', 'today_fold',
-  'notes_open', 'exec_show', 'tf_views_u', 'tfl_group', 'tf_open', 'pr_opts', 'rm_hidden_rooms', 'ln_ui']);
+  'notes_open', 'exec_show', 'tf_views_u', 'tfl_group', 'tf_open', 'pr_opts', 'rm_hidden_rooms', 'ln_ui', 'ln_payees']);
 const UIP_PREFIX = ['viewmode_', 'lanes_pref_'];
 const uipIs = (k) => UIP_KEYS.has(k) || UIP_PREFIX.some(p => k.startsWith(p));
 let uipServer = false, uipReady = false, uipApplying = false, uipT = null, uipBody = null;
@@ -13655,6 +13778,7 @@ function lnDetail(id) {
     <dl class="ln-kv">
       <dt>${lnL('รหัสงบ', 'Budget code')}</dt><dd>${lnNo(r.code)}${b && b.temp ? ' ' + lnL('(รหัสชั่วคราว)', '(temporary)') : ''} · ${escapeHTML(lnType(b ? b.type : ''))}</dd>
       <dt>${lnL('แผนงาน / โครงการ', 'Programme / project')}</dt><dd>${escapeHTML(b ? b.prog + ' · ' + b.proj : '')}</dd><dt>${lnL('กิจกรรมตามแผน', 'Plan activity')}</dt><dd>${escapeHTML(b ? b.project : '')}</dd>
+      <dt>${lnL('เลขที่หนังสือ / วันที่', 'Letter no. / date')}</dt><dd>${r.docNo ? lnNo(r.docNo) : '–'}${r.docDate ? ' · ' + lnD(r.docDate) : ''}</dd>
       <dt>${lnL('ประเภทค่าใช้จ่าย', 'Expense type')}</dt><dd>${escapeHTML(lnT(LN_LTYPE[r.ltype]))}</dd>
       <dt>${lnL('วันจัดงาน', 'Dates')}</dt><dd>${lnR(r.start, r.end)}${r.loc ? ' · ' + lnDat(r.loc) : ''}</dd>
       <dt>${lnL('ผู้รับผิดชอบ', 'Owner')}</dt><dd>${lnDat(r.person)}${r.owner && r.owner !== r.person ? ` <span class="ln-mut">(${lnL('บันทึกโดย', 'entered by')} ${lnDat(r.owner)})</span>` : ''}</dd>
@@ -13696,13 +13820,25 @@ function lnReqForm(r) {
     <label class="full"><span class="field-label">${lnL('กิจกรรมตามแผน / รหัสงบ', 'Plan activity / budget code')}</span><select class="text-input" id="lnCode">${bl.map(b => `<option value="${escapeHTML(b.code)}" ${b.code === w.code ? 'selected' : ''}>${escapeHTML(b.code + ' · ' + b.project)}</option>`).join('')}</select></label>
     <div class="full" id="lnBudHint"></div>
     <label class="full"><span class="field-label">${lnL('ชื่อโครงการ/กิจกรรม', 'Activity name')}</span><input class="text-input" id="lnAct" value="${escapeHTML(w.activity)}"></label>
+    <label><span class="field-label">${lnL('เลขที่หนังสือ', 'Letter no.')}</span><input class="text-input" id="lnDocNo" value="${escapeHTML(w.docNo || '')}" placeholder="${lnL('เช่น สธ 0201.07/1234', 'e.g. 0201.07/1234')}"></label>
+    <label><span class="field-label">${lnL('วันที่ตามหนังสือ', 'Letter date')}</span><input type="date" class="text-input" id="lnDocDate" value="${escapeHTML(w.docDate || '')}"></label>
     <label><span class="field-label">${lnL('ประเภทค่าใช้จ่าย', 'Expense type')}</span><select class="text-input" id="lnType">${Object.keys(LN_LTYPE).map(k => `<option value="${k}" ${k === w.ltype ? 'selected' : ''}>${escapeHTML(lnT(LN_LTYPE[k]))}</option>`).join('')}</select></label>
-    <label><span class="field-label">${lnL('ผู้รับผิดชอบ', 'Owner')}</span><input class="text-input" id="lnPer" value="${escapeHTML(w.person)}"></label>
+    <label><span class="field-label" id="lnPerL">${lnL('ผู้รับผิดชอบ', 'Owner')}</span><input class="text-input" id="lnPer" value="${escapeHTML(w.person)}"></label>
     <label><span class="field-label">${lnL('วันเริ่มจัดงาน', 'Start date')}</span><input type="date" class="text-input" id="lnS" value="${escapeHTML(w.start)}"></label>
     <label><span class="field-label">${lnL('วันสิ้นสุด', 'End date')}</span><input type="date" class="text-input" id="lnE" value="${escapeHTML(w.end)}"></label>
     <label class="full"><span class="field-label">${lnL('สถานที่', 'Location')}</span><input class="text-input" id="lnLoc" value="${escapeHTML(w.loc || '')}"></label>
-    <label class="ln-pay"><span class="field-label">${lnL('ผู้รับเงิน', 'Payee')}</span><input class="text-input" id="lnPayee" value="${escapeHTML(w.payee || '')}" placeholder="${lnL('ชื่อร้านค้า/ผู้รับจ้าง หรือชื่อเจ้าหน้าที่', 'Vendor/contractor or staff name')}"></label>
-    <label class="ln-pay"><span class="field-label">${lnL('รูปแบบการจ่าย', 'Payment method')}</span><select class="text-input" id="lnPayT">${Object.keys(LN_PAYEE).map(k => `<option value="${k}" ${k === w.payeeType ? 'selected' : ''}>${escapeHTML(lnT(LN_PAYEE[k]))}</option>`).join('')}</select></label>
+    <div class="full ln-loaninfo" id="lnLoanInfo"><b>${lnL('ยืมเงิน: ไม่มีช่องผู้รับเงินและรูปแบบการจ่าย', 'Advance: no payee or payment method')}</b><br>${lnL('ผู้ยืมคือ "ผู้รับผิดชอบ" ด้านบน ซึ่งรับเงินตามสัญญายืม แล้วนำใบเสร็จมาเคลียร์ภายหลัง', 'The borrower is the owner above, who receives the cash under the loan contract and clears it with receipts later')}</div>
+    <fieldset class="full ln-paybox" id="lnPayBox"><legend>${lnL('เฉพาะเบิกจ่าย', 'Disbursement only')}</legend>
+      <span class="field-label">${lnL('รูปแบบการจ่าย', 'Payment method')}</span>
+      <div class="ln-seg2" role="radiogroup" aria-label="${lnL('รูปแบบการจ่าย', 'Payment method')}">
+        <label><input type="radio" name="lnPayT" value="vendor" ${w.payeeType !== 'person' ? 'checked' : ''}><span><b>${lnL('จ่ายตรงร้านค้า/ผู้รับจ้าง', 'Pay vendor/contractor')}</b>${lnL('การเงินโอนให้ร้าน', 'Finance pays the vendor')}</span></label>
+        <label><input type="radio" name="lnPayT" value="person" ${w.payeeType === 'person' ? 'checked' : ''}><span><b>${lnL('ชดใช้เจ้าหน้าที่', 'Reimburse staff')}</b>${lnL('คืนเงินคนที่สำรองจ่าย', 'Repay the person who paid')}</span></label>
+      </div>
+      <span class="field-label">${lnL('ผู้รับเงิน', 'Payee')}</span>
+      <div class="ln-pf"><div class="ln-pinp"><input id="lnPayee" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="lnPMenu" aria-label="${lnL('ผู้รับเงิน', 'Payee')}" value="${escapeHTML(w.payee || '')}"><span class="ln-ptag" id="lnPTag" hidden></span><button type="button" class="ln-px" id="lnPClr" aria-label="${lnL('ล้างชื่อ', 'Clear')}">×</button></div><div class="ln-pmenu" id="lnPMenu" role="listbox" hidden></div></div>
+      <div class="ln-pchips" id="lnPChips"></div>
+      <div class="ln-pset" id="lnPSet" hidden></div>
+    </fieldset>
     <div class="full"><span class="field-label">${lnL('รายละเอียดค่าใช้จ่าย', 'Expense items')}</span><div class="ln-scroll"><table class="ln-tb ln-items ln-edit"><thead><tr><th>${lnL('รายการ', 'Item')}</th><th class="n">${lnL('จำนวน', 'Qty')}</th><th>${lnL('หน่วย', 'Unit')}</th><th class="n">${lnL('ราคา/หน่วย', 'Unit price')}</th><th class="n">${lnL('รวม', 'Total')}</th><th></th></tr></thead><tbody id="lnItems"></tbody></table></div>
     <button type="button" class="ghost-btn ln-sbtn" id="lnAdd" style="margin-top:6px">+ ${lnL('เพิ่มรายการ', 'Add item')}</button></div>
   </div>`;
@@ -13710,7 +13846,8 @@ function lnReqForm(r) {
   const read = el => {
     w.kind = (el.querySelector('input[name=lnKind]:checked') || {}).value || 'loan'; w.code = el.querySelector('#lnCode').value; w.activity = el.querySelector('#lnAct').value.trim(); w.ltype = el.querySelector('#lnType').value;
     w.start = el.querySelector('#lnS').value; w.end = el.querySelector('#lnE').value || w.start; w.loc = el.querySelector('#lnLoc').value.trim(); w.person = el.querySelector('#lnPer').value.trim();
-    w.payee = el.querySelector('#lnPayee').value.trim(); w.payeeType = el.querySelector('#lnPayT').value;
+    w.payee = el.querySelector('#lnPayee').value.trim(); w.payeeType = (el.querySelector('input[name=lnPayT]:checked') || {}).value || 'vendor';
+    w.docNo = el.querySelector('#lnDocNo').value.trim(); w.docDate = el.querySelector('#lnDocDate').value;
     w.items = [...el.querySelectorAll('#lnItems tr')].map(tr => { const v = [...tr.querySelectorAll('input')].map(i => i.value); return [v[0], +v[1] || 0, v[2], +v[3] || 0]; });
   };
   const finish = async (el, submit) => {
@@ -13720,7 +13857,7 @@ function lnReqForm(r) {
     if (w.kind === 'reimb' && !w.payee) { showToast(lnL('ใส่ชื่อผู้รับเงินก่อน', 'Enter the payee first')); return false; }
     if (submit && (!ok || total <= 0)) { showToast(total <= 0 ? lnL('ใส่รายการค่าใช้จ่ายก่อนส่ง', 'Add expense items before submitting') : lnL('วงเงินเกินยอดคงเหลือของรหัสงบนี้', 'Amount exceeds what remains in this budget code')); return false; }
     const nm = w.kind === 'reimb' ? lnL('คำขอเบิก', 'Disbursement request') : lnL('คำขอยืม', 'Advance request');
-    await lnDoPost('save', { id: r ? r.id : undefined, base: r ? r.updatedAt : undefined, submit: !!submit, rec: { kind: w.kind, code: w.code, activity: w.activity, ltype: w.ltype, start: w.start, end: w.end, loc: w.loc, person: w.person, payee: w.payee, payeeType: w.payeeType, items } },
+    await lnDoPost('save', { id: r ? r.id : undefined, base: r ? r.updatedAt : undefined, submit: !!submit, rec: { kind: w.kind, code: w.code, activity: w.activity, ltype: w.ltype, start: w.start, end: w.end, loc: w.loc, person: w.person, payee: w.payee, payeeType: w.payeeType, docNo: w.docNo, docDate: w.docDate, items } },
       submit ? lnL('ส่ง' + nm + 'แล้ว รองานแผนฯ อนุมัติกันเงิน', nm + ' submitted — awaiting Planning') : lnL('บันทึกร่างแล้ว', 'Draft saved'));
   };
   lnDlg(isNew ? lnL('สร้างคำขอยืม/เบิก', 'New advance/disbursement request') : [lnL('แก้ไขคำขอ', 'Edit request'), r.no], lnT(LN_ROLES.req) + ' · ' + USER_NAME, body,
@@ -13732,7 +13869,10 @@ function lnReqForm(r) {
     };
     const upd = () => {
       read(el); const total = w.items.reduce((s, i) => s + i[1] * i[3], 0);
-      el.querySelectorAll('.ln-pay').forEach(x => x.hidden = w.kind !== 'reimb');
+      el.querySelector('#lnPayBox').hidden = w.kind !== 'reimb'; el.querySelector('#lnLoanInfo').hidden = w.kind !== 'loan';
+      el.querySelector('#lnPerL').textContent = w.kind === 'loan' ? lnL('ผู้รับผิดชอบ (ผู้ยืม)', 'Owner (borrower)') : lnL('ผู้รับผิดชอบ', 'Owner');
+      const sb = el.querySelector('.ln-dact .primary-btn'); if (sb) sb.textContent = w.kind === 'reimb' ? lnL('ส่งคำขอเบิก', 'Submit disbursement') : lnL('ส่งคำขอยืม', 'Submit advance');
+      if (w.kind === 'reimb') pay.onShow();
       tb.querySelectorAll('tr').forEach((tr, x) => { const i = w.items[x]; tr.querySelector('[data-sum]').textContent = i ? lnB(i[1] * i[3]) : ''; });
       const s = lnStat(w.code, r && r.id); ok = total <= s.remain;
       const dueTxt = w.kind === 'reimb' ? lnL('เบิกจ่าย: ไม่มีสัญญายืม ฝ่ายการเงินจ่ายเงินหลังตรวจเอกสารผ่าน', 'Disbursement: no loan contract — Finance pays after the documents pass')
@@ -13740,6 +13880,7 @@ function lnReqForm(r) {
         : lnL('ยืมเงิน: ต้องเคลียร์ภายใน 30 วันนับจากวันได้รับเงิน', 'Advance: clear within 30 days of receiving the cash');
       el.querySelector('#lnBudHint').innerHTML = `<div class="ln-hint ${ok ? 'ok' : 'bad'}">${lnL(`คงเหลือสุทธิ ${lnB(s.remain)} · ${w.kind === 'reimb' ? 'ขอเบิก' : 'ขอยืม'} ${lnB(total)} · หลังกันเงินเหลือ ${lnB(s.remain - total)} บาท${ok ? '' : ' — เกินวงเงิน ส่งคำขอไม่ได้'}`, `Net remaining ${lnB(s.remain)} · requesting ${lnB(total)} · ${lnB(s.remain - total)} THB left after reservation${ok ? '' : ' — over budget, cannot submit'}`)}${s.pending ? `<div class="ln-n">${lnL('มีคำขออื่นรออนุมัติในรหัสนี้อีก ' + lnB(s.pending) + ' บาท', 'Other pending requests on this code: ' + lnB(s.pending) + ' THB')}</div>` : ''}<div class="ln-n">${escapeHTML(dueTxt)}</div></div>`;
     };
+    const pay = lnPayeeUI(el, w, read, !isNew && !!w.payee);
     md_upd(el, upd);
     drawItems(); upd();
     el.addEventListener('input', upd); el.addEventListener('change', upd);
@@ -13747,6 +13888,99 @@ function lnReqForm(r) {
   });
 }
 function md_upd(el, fn) { el._upd = fn; }
+
+// ---------- ผู้รับเงิน (เฉพาะเบิกจ่าย) ----------
+// ค่าเริ่มต้น = ชื่อแรกในรายการใช้บ่อยของฉัน (ตามรูปแบบการจ่าย) · ปุ่มชื่อใช้บ่อย · รายชื่อแนะนำจากคำขอเบิกเก่าของทุกคน
+// รายการใช้บ่อยบันทึกต่อผู้ใช้ (ln_payees ซิงก์ไปกับการตั้งค่าหน้าจอของบัญชี)
+const lnPKey = s => String(s || '').replace(/^(หจก|บจ|บริษัท|ห้างหุ้นส่วนจำกัด)\.?\s*/, '').replace(/\s+/g, '').toLowerCase();
+function lnPPrefs() { const p = lsGet('ln_payees', null) || {}; return { pins: Array.isArray(p.pins) ? p.pins.filter(x => x && x[0]) : [], auto: p.auto !== false, more: !!p.more }; }
+function lnPSave(p) { lsSet('ln_payees', p); }
+function lnPHist(mine) {   // [{name, t, n}] เรียงตามจำนวนครั้งที่ใช้
+  const m = new Map();
+  ln.reqs.forEach(r => { if (r.kind !== 'reimb' || !r.payee || (mine && r.owner !== USER_NAME)) return; const k = lnPKey(r.payee), e = m.get(k) || { name: r.payee, t: r.payeeType || 'vendor', n: 0 }; e.n++; m.set(k, e); });
+  return [...m.values()].sort((a, b) => b.n - a.n);
+}
+function lnPayeeUI(el, w, read, hasValue) {
+  const inp = el.querySelector('#lnPayee'), menu = el.querySelector('#lnPMenu'), tag = el.querySelector('#lnPTag'), chips = el.querySelector('#lnPChips'), set = el.querySelector('#lnPSet');
+  let auto = !hasValue, act = -1, list = [], shown = false;
+  const nm = n => `<span data-noi18n>${escapeHTML(n === USER_NAME ? lnL('ตัวฉันเอง', 'Me') : n)}</span>`;
+  const setType = t => { const r = el.querySelector(`input[name=lnPayT][value="${t}"]`); if (r) r.checked = true; };
+  const typeNow = () => (el.querySelector('input[name=lnPayT]:checked') || {}).value || 'vendor';
+  const sync = (src) => {
+    const v = inp.value.trim(), P = lnPPrefs(), h = lnPHist(false).find(x => lnPKey(x.name) === lnPKey(v)), pin = P.pins.find(x => lnPKey(x[0]) === lnPKey(v));
+    tag.hidden = !v; tag.className = 'ln-ptag' + (h || pin ? '' : ' new');
+    tag.textContent = src === 'default' ? lnL('ค่าเริ่มต้นของฉัน', 'My default') : pin ? lnL('อยู่ในรายการของฉัน', 'In my list') : h ? lnL('เคยใช้ ' + h.n + ' ครั้ง', 'Used ' + h.n + '×') : lnL('ชื่อใหม่', 'New name');
+    chips.querySelectorAll('.ln-pchip').forEach(c => c.classList.toggle('on', lnPKey(c.dataset.n) === lnPKey(v)));
+  };
+  const fillDefault = () => {
+    const P = lnPPrefs(), t = typeNow();
+    if (!P.auto) { inp.value = ''; sync(''); return; }
+    const pin = P.pins.find(x => x[1] === t), mine = lnPHist(true).find(x => x.t === t);
+    inp.value = pin ? pin[0] : t === 'person' ? (el.querySelector('#lnPer').value.trim() || USER_NAME) : mine ? mine.name : '';
+    sync(inp.value ? 'default' : ''); read(el);
+  };
+  const chipList = () => {
+    const P = lnPPrefs(), c = P.pins.map(x => ({ n: x[0], t: x[1], pin: 1 }));
+    if (P.more) lnPHist(true).forEach(h => { if (c.length < 4 && !c.some(x => lnPKey(x.n) === lnPKey(h.name))) c.push({ n: h.name, t: h.t, pin: 0 }); });
+    return c;
+  };
+  const drawChips = () => {
+    const c = chipList();
+    chips.innerHTML = `<span class="h">${lnL('ใช้บ่อย', 'Frequent')}</span>` + (c.length ? c.map(x => `<button type="button" class="ln-pchip${x.pin ? '' : ' auto'}" data-n="${escapeHTML(x.n)}" data-t="${x.t}">${nm(x.n)}</button>`).join('') : `<span class="h">${lnL('(ยังไม่ได้ตั้ง)', '(none yet)')}</span>`) + `<button type="button" class="ln-pgear" aria-expanded="${!set.hidden}">⚙ ${lnL('ตั้งค่า', 'Settings')}</button>`;
+    chips.querySelectorAll('.ln-pchip').forEach(b => b.onclick = () => { setType(b.dataset.t); inp.value = b.dataset.n; auto = false; sync('chip'); read(el); el._upd && el._upd(); });
+    chips.querySelector('.ln-pgear').onclick = () => { set.hidden = !set.hidden; if (!set.hidden) drawSet(); drawChips(); };
+    sync();
+  };
+  const TYL = t => t === 'person' ? lnL('เจ้าหน้าที่', 'Staff') : lnL('ร้านค้า', 'Vendor');
+  const drawSet = () => {
+    const P = lnPPrefs(), hist = lnPHist(false).filter(h => !P.pins.some(p => lnPKey(p[0]) === lnPKey(h.name)));
+    set.innerHTML = `<div class="ln-psh"><b>⚙ ${lnL('ตั้งค่ารายชื่อใช้บ่อยของฉัน', 'My frequent payees')}</b><span>${lnL('บันทึกในบัญชีของฉัน ใช้ได้ทุกเครื่อง', 'Saved to my account, on every device')}</span></div>
+      <ul class="ln-pins">${P.pins.length ? P.pins.map((p, i) => `<li><span class="num">${i + 1}</span><span class="nm">${nm(p[0])}</span><span class="ty">${TYL(p[1])}</span><button type="button" class="ln-pib" data-up="${i}" aria-label="${lnL('เลื่อนขึ้น', 'Move up')}" ${i ? '' : 'disabled'}>↑</button><button type="button" class="ln-pib" data-dn="${i}" aria-label="${lnL('เลื่อนลง', 'Move down')}" ${i < P.pins.length - 1 ? '' : 'disabled'}>↓</button><button type="button" class="ln-pib del" data-del="${i}" aria-label="${lnL('ลบออกจากรายการ', 'Remove')}">×</button></li>`).join('') : `<li class="empty">${lnL('ยังไม่มีชื่อ เพิ่มด้านล่างได้', 'No names yet — add below')}</li>`}</ul>
+      <div class="ln-padd"><input class="text-input" id="lnPAddN" list="lnPAddL" placeholder="${lnL('เพิ่มชื่อ (พิมพ์เพื่อค้นจากคำขอเก่า)', 'Add a name (type to search past requests)')}" aria-label="${lnL('ชื่อที่จะเพิ่ม', 'Name to add')}"><datalist id="lnPAddL">${hist.map(h => `<option value="${escapeHTML(h.name)}">`).join('')}</datalist>
+        <select class="text-input" id="lnPAddT" aria-label="${lnL('รูปแบบการจ่าย', 'Payment method')}"><option value="vendor">${TYL('vendor')}</option><option value="person">${TYL('person')}</option></select>
+        <button type="button" class="primary-btn ln-sbtn" id="lnPAddB">+ ${lnL('เพิ่ม', 'Add')}</button></div>
+      <label class="ln-psw"><input type="checkbox" id="lnPAuto" ${P.auto ? 'checked' : ''}><span>${lnL('เติมชื่อแรกในรายการลงช่องผู้รับเงินให้อัตโนมัติ', 'Pre-fill the payee with the first name in my list')}<small>${lnL('ชื่อแรกของรูปแบบการจ่ายที่เลือก · ปิด = ช่องว่าง เลือกเองทุกครั้ง', 'First name for the chosen payment method · off = leave blank')}</small></span></label>
+      <label class="ln-psw"><input type="checkbox" id="lnPMore" ${P.more ? 'checked' : ''}><span>${lnL('ถ้ารายการมีไม่ถึง 4 ชื่อ ให้เติมชื่อที่ฉันใช้บ่อยจากประวัติต่อท้าย', 'Top up to 4 names from my history')}<small>${lnL('ปุ่มชื่อที่เติมจากประวัติมีขอบเส้นประ', 'History names show with a dashed border')}</small></span></label>`;
+    const save = fn => { const Q = lnPPrefs(); fn(Q); lnPSave(Q); drawSet(); drawChips(); };
+    set.querySelectorAll('[data-up]').forEach(b => b.onclick = () => save(Q => { const i = +b.dataset.up; [Q.pins[i - 1], Q.pins[i]] = [Q.pins[i], Q.pins[i - 1]]; }));
+    set.querySelectorAll('[data-dn]').forEach(b => b.onclick = () => save(Q => { const i = +b.dataset.dn; [Q.pins[i + 1], Q.pins[i]] = [Q.pins[i], Q.pins[i + 1]]; }));
+    set.querySelectorAll('[data-del]').forEach(b => b.onclick = () => save(Q => Q.pins.splice(+b.dataset.del, 1)));
+    const an = set.querySelector('#lnPAddN'), at = set.querySelector('#lnPAddT');
+    an.addEventListener('input', () => { const h = lnPHist(false).find(x => lnPKey(x.name) === lnPKey(an.value)); if (h) at.value = h.t; });
+    const add = () => { const n = an.value.trim(); if (!n) return; save(Q => { if (!Q.pins.some(p => lnPKey(p[0]) === lnPKey(n))) Q.pins.push([n, at.value]); }); set.querySelector('#lnPAddN').focus(); };
+    set.querySelector('#lnPAddB').onclick = add;
+    an.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); add(); } });
+    set.querySelector('#lnPAuto').onchange = e => save(Q => { Q.auto = e.target.checked; });
+    set.querySelector('#lnPMore').onchange = e => save(Q => { Q.more = e.target.checked; });
+  };
+  const hl = (n, q) => { const i = q ? n.toLowerCase().indexOf(q.toLowerCase()) : -1; return i < 0 ? escapeHTML(n) : escapeHTML(n.slice(0, i)) + '<mark>' + escapeHTML(n.slice(i, i + q.length)) + '</mark>' + escapeHTML(n.slice(i + q.length)); };
+  const closeMenu = () => { menu.hidden = true; act = -1; inp.setAttribute('aria-expanded', 'false'); };
+  const pick = i => { if (i < list.length) { setType(list[i].t); inp.value = list[i].name; } auto = false; sync('pick'); read(el); closeMenu(); el._upd && el._upd(); };
+  const openMenu = () => {
+    const q = inp.value.trim(), qk = lnPKey(q), t = typeNow();
+    list = lnPHist(false).filter(h => q ? lnPKey(h.name).includes(qk) : h.t === t).slice(0, 7);
+    const exact = list.some(h => lnPKey(h.name) === qk);
+    let h = list.map((x, i) => `<div class="ln-popt${i === act ? ' act' : ''}" role="option" data-i="${i}"><span class="n" data-noi18n>${hl(x.name, q)}</span><span class="m">${TYL(x.t)} · ${lnL('ใช้ ' + x.n + ' ครั้ง', 'used ' + x.n + '×')}</span></div>`).join('');
+    if (q && !exact) h += `<div class="ln-popt add${act === list.length ? ' act' : ''}" role="option" data-i="${list.length}">+ ${lnL('ใช้ชื่อใหม่', 'Use new name')} “<span data-noi18n>${escapeHTML(q)}</span>”</div>`;
+    if (!h) { closeMenu(); return; }
+    menu.innerHTML = h; menu.hidden = false; inp.setAttribute('aria-expanded', 'true');
+    menu.querySelectorAll('.ln-popt').forEach(o => o.onmousedown = e => { e.preventDefault(); pick(+o.dataset.i); });
+  };
+  inp.addEventListener('input', () => { auto = false; act = -1; sync(); openMenu(); });
+  inp.addEventListener('focus', () => { inp.select(); openMenu(); });
+  inp.addEventListener('blur', () => setTimeout(closeMenu, 150));
+  inp.addEventListener('keydown', e => {
+    const n = menu.querySelectorAll('.ln-popt').length;
+    if (e.key === 'ArrowDown') { if (n) { act = (act + 1) % n; openMenu(); } else openMenu(); e.preventDefault(); }
+    else if (e.key === 'ArrowUp' && n) { act = (act - 1 + n) % n; openMenu(); e.preventDefault(); }
+    else if (e.key === 'Enter' && !menu.hidden && act >= 0) { pick(act); e.preventDefault(); }
+    else if (e.key === 'Escape' && !menu.hidden) { closeMenu(); e.stopPropagation(); }
+  });
+  el.querySelector('#lnPClr').onclick = () => { inp.value = ''; auto = false; sync(); read(el); inp.focus(); };
+  el.querySelectorAll('input[name=lnPayT]').forEach(r => r.addEventListener('change', () => { if (auto || !inp.value.trim()) { auto = true; fillDefault(); } }));
+  drawChips();
+  return { onShow: () => { if (!shown) { shown = true; if (auto && !inp.value.trim()) fillDefault(); } } };
+}
 
 function lnApproveForm(r) {
   const s = lnStat(r.code, r.id), loan = lnLoan(r);
@@ -13940,7 +14174,7 @@ async function lnBuildWorkbook(X) {
   // [หัวคอลัมน์, กว้าง, รูปแบบ: d=วันที่ m=เงิน, ค่า, รวม]
   const cols = [
     [lnL('ลำดับ', 'No.'), 7, '', (r, i) => i + 1], [lnL('เลขที่คำขอ', 'Request no.'), 14, '', r => r.no], [lnL('ประเภทคำขอ', 'Type'), 12, '', r => lnT(LN_KIND[r.kind])], [lnL('รหัสงบประมาณ', 'Budget code'), 17, '', r => r.code],
-    [lnL('แผนงาน', 'Programme'), 34, '', (r, i, b) => b ? b.prog : ''], [lnL('กิจกรรมตามแผน', 'Plan activity'), 40, '', (r, i, b) => b ? b.project : ''], [lnL('ชื่อกิจกรรม', 'Activity'), 42, '', r => r.activity],
+    [lnL('แผนงาน', 'Programme'), 34, '', (r, i, b) => b ? b.prog : ''], [lnL('กิจกรรมตามแผน', 'Plan activity'), 40, '', (r, i, b) => b ? b.project : ''], [lnL('ชื่อกิจกรรม', 'Activity'), 42, '', r => r.activity], [lnL('เลขที่หนังสือ', 'Letter no.'), 18, '', r => r.docNo || ''], [lnL('วันที่ตามหนังสือ', 'Letter date'), 13, 'd', r => dt(r.docDate)],
     [lnL('ผู้รับผิดชอบ', 'Owner'), 20, '', r => r.person], [lnL('ผู้รับเงิน (เบิกจ่าย)', 'Payee (disbursement)'), 24, '', r => r.kind === 'reimb' ? (r.payee || '') + ' · ' + lnT(LN_PAYEE[r.payeeType]) : ''],
     [lnL('วันที่จัดงาน', 'Start'), 13, 'd', r => dt(r.start)], [lnL('วันสิ้นสุด', 'End'), 13, 'd', r => dt(r.end)], [lnL('สถานะปัจจุบัน', 'Status'), 28, '', r => lnSt(r)],
     [lnL('กำหนดเคลียร์', 'Clear by'), 13, 'd', r => dt(lnDue(r))], [lnL('เลยกำหนด (วัน)', 'Days overdue'), 10, '', r => lnOverdue(r) ? lnOdDays(r) : null],
